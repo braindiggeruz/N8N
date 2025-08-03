@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biolife Clinic — Передовая остеопатия и диагностика в Ташкенте</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="uz">UZ</button>
+    </div>
+
+    <!-- Hero Section with 3D Animation -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <div class="floating-particles"></div>
+            <div class="medical-grid"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text" data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="hero-title">
+                    Передовая <span class="gradient-text">остеопатия</span><br>
+                    и диагностика для всей семьи
+                </h1>
+                <p class="hero-subtitle">
+                    Комплексное восстановление здоровья без лекарств и операций. 
+                    Диагностика DIERS 4D + индивидуальные программы лечения.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">2500+</span>
+                        <span class="stat-label">Пациентов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Результат</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5 лет</span>
+                        <span class="stat-label">Опыта</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                <div class="interactive-body">
+                    <div class="body-outline">
+                        <!-- Interactive Body Zones -->
+                        <div class="zone spine-zone" data-zone="spine">
+                            <div class="zone-pulse"></div>
+                            <div class="zone-tooltip">Позвоночник и осанка</div>
+                        </div>
+                        <div class="zone neck-zone" data-zone="neck">
+                            <div class="zone-pulse"></div>
+                            <div class="zone-tooltip">Шейный отдел</div>
+                        </div>
+                        <div class="zone joints-zone" data-zone="joints">
+                            <div class="zone-pulse"></div>
+                            <div class="zone-tooltip">Суставы</div>
+                        </div>
+                        <div class="zone brain-zone" data-zone="brain">
+                            <div class="zone-pulse"></div>
+                            <div class="zone-tooltip">Детская неврология</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-cta" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+            <button class="primary-cta pulse-animation" onclick="openModal()">
+                <span class="cta-icon">🩺</span>
+                <span class="cta-text">Записаться на бесплатную диагностику</span>
+                <span class="cta-badge">Только сегодня</span>
+            </button>
+            <p class="cta-subtitle">Консультация и диагностика — бесплатно</p>
+        </div>
+    </section>
+
+    <!-- Video Welcome Section -->
+    <section class="video-welcome-section">
+        <div class="container">
+            <div class="video-content" data-aos="fade-up">
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <div class="play-button" onclick="playWelcomeVideo()">
+                            <span class="play-icon">▶</span>
+                        </div>
+                        <div class="video-preview">
+                            <div class="doctor-avatar">👨‍⚕️</div>
+                            <div class="video-title">Приветствие от главврача</div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Доктор Иванов А.С. — о философии лечения</h3>
+                        <p>"Мы помогаем пациентам восстановить здоровье без таблеток и операций. Приходите — и мы покажем вам, как работает современная остеопатия."</p>
+                        <div class="video-stats">
+                            <span class="video-duration">2:30 мин</span>
+                            <span class="video-views">1,200+ просмотров</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Body Zones Section -->
+    <section class="body-zones-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                Где у вас <span class="gradient-text">болит?</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Нажмите на проблемную зону для получения информации
+            </p>
+            
+            <div class="interactive-body-container" data-aos="fade-up" data-aos-delay="200">
+                <div class="body-diagram">
+                    <svg viewBox="0 0 300 500" class="body-svg">
+                        <!-- Head Zone -->
+                        <circle cx="150" cy="50" r="25" class="body-zone head-zone" 
+                                data-problem="Головные боли и мигрени" 
+                                data-description="Остеопатия эффективно устраняет головные боли, вызванные напряжением мышц шеи и нарушениями кровообращения."
+                                onclick="showZoneInfo('head')"/>
+                        
+                        <!-- Neck Zone -->
+                        <rect x="135" y="75" width="30" height="40" rx="15" class="body-zone neck-zone"
+                              data-problem="Шейный остеохондроз"
+                              data-description="Мягкие техники остеопатии восстанавливают подвижность шейных позвонков и снимают мышечные спазмы."
+                              onclick="showZoneInfo('neck')"/>
+                        
+                        <!-- Spine Zone -->
+                        <rect x="145" y="115" width="10" height="180" rx="5" class="body-zone spine-zone"
+                              data-problem="Проблемы позвоночника"
+                              data-description="DIERS 4D диагностика выявляет точные нарушения осанки, остеопатия восстанавливает естественные изгибы позвоночника."
+                              onclick="showZoneInfo('spine')"/>
+                        
+                        <!-- Lower Back Zone -->
+                        <ellipse cx="150" cy="250" rx="40" ry="30" class="body-zone back-zone"
+                                 data-problem="Боли в пояснице"
+                                 data-description="Остеопатические техники устраняют причины болей в пояснице — мышечные блоки и нарушения биомеханики."
+                                 onclick="showZoneInfo('back')"/>
+                        
+                        <!-- Joint Zones -->
+                        <circle cx="110" cy="180" r="15" class="body-zone joint-zone"
+                                data-problem="Боли в плечах"
+                                data-description="Восстановление функции плечевого сустава через работу с мягкими тканями и суставными структурами."
+                                onclick="showZoneInfo('shoulder-left')"/>
+                        
+                        <circle cx="190" cy="180" r="15" class="body-zone joint-zone"
+                                data-problem="Боли в плечах"
+                                data-description="Восстановление функции плечевого сустава через работу с мягкими тканями и суставными структурами."
+                                onclick="showZoneInfo('shoulder-right')"/>
+                        
+                        <!-- Hip Zones -->
+                        <circle cx="125" cy="320" r="20" class="body-zone hip-zone"
+                                data-problem="Проблемы с тазом"
+                                data-description="Коррекция положения тазовых костей улучшает походку и снимает нагрузку с позвоночника."
+                                onclick="showZoneInfo('hip-left')"/>
+                        
+                        <circle cx="175" cy="320" r="20" class="body-zone hip-zone"
+                                data-problem="Проблемы с тазом"
+                                data-description="Коррекция положения тазовых костей улучшает походку и снимает нагрузку с позвоночника."
+                                onclick="showZoneInfo('hip-right')"/>
+                        
+                        <!-- Animated Pulse Effects -->
+                        <circle cx="150" cy="50" r="25" class="pulse-ring head-pulse" />
+                        <circle cx="150" cy="180" r="40" class="pulse-ring spine-pulse" />
+                        <circle cx="150" cy="250" r="45" class="pulse-ring back-pulse" />
+                    </svg>
+                    
+                    <div class="zone-info-panel" id="zoneInfoPanel">
+                        <div class="info-content">
+                            <h4 id="zoneProblem">Выберите проблемную зону</h4>
+                            <p id="zoneDescription">Нажмите на интересующую вас область тела, чтобы узнать, как остеопатия может помочь</p>
+                            <button class="info-cta-btn" onclick="openModal()">Записаться на диагностику</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section with Professional Illustrations -->
+    <section class="problems-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                Знакомые <span class="gradient-text">симптомы?</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Комплексное решение для восстановления здоровья всей семьи
+            </p>
+            
+            <div class="problems-grid">
+                <!-- Spinal Problems -->
+                <div class="problem-category" data-aos="fade-up" data-aos-delay="200">
+                    <div class="category-header">
+                        <div class="category-icon spine-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="spineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#4FACFE"/>
+                                        <stop offset="100%" style="stop-color:#00F2FE"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M50 10 Q55 20 50 30 Q45 40 50 50 Q55 60 50 70 Q45 80 50 90" 
+                                      stroke="url(#spineGrad)" stroke-width="4" fill="none"/>
+                                <circle cx="50" cy="15" r="3" fill="url(#spineGrad)"/>
+                                <circle cx="50" cy="25" r="2.5" fill="url(#spineGrad)"/>
+                                <circle cx="50" cy="35" r="2.5" fill="url(#spineGrad)"/>
+                                <circle cx="50" cy="45" r="2.5" fill="url(#spineGrad)"/>
+                                <circle cx="50" cy="55" r="2.5" fill="url(#spineGrad)"/>
+                                <circle cx="50" cy="65" r="2.5" fill="url(#spineGrad)"/>
+                                <circle cx="50" cy="75" r="2.5" fill="url(#spineGrad)"/>
+                                <circle cx="50" cy="85" r="3" fill="url(#spineGrad)"/>
+                            </svg>
+                        </div>
+                        <h3>Проблемы позвоночника</h3>
+                    </div>
+                    <div class="problem-list">
+                        <div class="problem-item">
+                            <span class="problem-icon">⚡</span>
+                            <span>Боли в спине и пояснице</span>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-icon">📐</span>
+                            <span>Нарушения осанки</span>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-icon">🎯</span>
+                            <span>Сколиоз и кифоз</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Joint Problems -->
+                <div class="problem-category" data-aos="fade-up" data-aos-delay="300">
+                    <div class="category-header">
+                        <div class="category-icon joints-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="jointsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#FA709A"/>
+                                        <stop offset="100%" style="stop-color:#FEE140"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="30" cy="30" r="12" fill="url(#jointsGrad)" opacity="0.8"/>
+                                <circle cx="70" cy="30" r="12" fill="url(#jointsGrad)" opacity="0.8"/>
+                                <circle cx="30" cy="70" r="12" fill="url(#jointsGrad)" opacity="0.8"/>
+                                <circle cx="70" cy="70" r="12" fill="url(#jointsGrad)" opacity="0.8"/>
+                                <circle cx="50" cy="50" r="8" fill="url(#jointsGrad)"/>
+                                <line x1="30" y1="30" x2="50" y2="50" stroke="url(#jointsGrad)" stroke-width="3"/>
+                                <line x1="70" y1="30" x2="50" y2="50" stroke="url(#jointsGrad)" stroke-width="3"/>
+                                <line x1="30" y1="70" x2="50" y2="50" stroke="url(#jointsGrad)" stroke-width="3"/>
+                                <line x1="70" y1="70" x2="50" y2="50" stroke="url(#jointsGrad)" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <h3>Суставы и мышцы</h3>
+                    </div>
+                    <div class="problem-list">
+                        <div class="problem-item">
+                            <span class="problem-icon">🦴</span>
+                            <span>Артриты и артрозы</span>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-icon">💪</span>
+                            <span>Мышечные спазмы</span>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-icon">🚶</span>
+                            <span>Ограничение подвижности</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neurological Problems -->
+                <div class="problem-category" data-aos="fade-up" data-aos-delay="400">
+                    <div class="category-header">
+                        <div class="category-icon neuro-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="neuroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#667eea"/>
+                                        <stop offset="100%" style="stop-color:#764ba2"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="50" cy="35" r="20" fill="url(#neuroGrad)" opacity="0.3"/>
+                                <path d="M35 45 Q40 50 35 55 Q30 60 35 65" stroke="url(#neuroGrad)" stroke-width="2" fill="none"/>
+                                <path d="M65 45 Q60 50 65 55 Q70 60 65 65" stroke="url(#neuroGrad)" stroke-width="2" fill="none"/>
+                                <path d="M45 60 Q50 65 55 60" stroke="url(#neuroGrad)" stroke-width="2" fill="none"/>
+                                <circle cx="42" cy="30" r="2" fill="url(#neuroGrad)"/>
+                                <circle cx="58" cy="30" r="2" fill="url(#neuroGrad)"/>
+                            </svg>
+                        </div>
+                        <h3>Неврологические нарушения</h3>
+                    </div>
+                    <div class="problem-list">
+                        <div class="problem-item">
+                            <span class="problem-icon">🧠</span>
+                            <span>Головные боли и мигрени</span>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-icon">😵</span>
+                            <span>Головокружения</span>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-icon">😴</span>
+                            <span>Нарушения сна</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pediatric Problems -->
+                <div class="problem-category" data-aos="fade-up" data-aos-delay="500">
+                    <div class="category-header">
+                        <div class="category-icon pediatric-icon">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="pediatricGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ff9a9e"/>
+                                        <stop offset="100%" style="stop-color:#fecfef"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="50" cy="30" r="15" fill="url(#pediatricGrad)" opacity="0.8"/>
+                                <rect x="42" y="45" width="16" height="25" rx="8" fill="url(#pediatricGrad)" opacity="0.6"/>
+                                <circle cx="35" cy="55" r="4" fill="url(#pediatricGrad)"/>
+                                <circle cx="65" cy="55" r="4" fill="url(#pediatricGrad)"/>
+                                <rect x="46" y="70" width="3" height="15" fill="url(#pediatricGrad)"/>
+                                <rect x="51" y="70" width="3" height="15" fill="url(#pediatricGrad)"/>
+                                <circle cx="45" cy="25" r="1.5" fill="#333"/>
+                                <circle cx="55" cy="25" r="1.5" fill="#333"/>
+                                <path d="M47 32 Q50 35 53 32" stroke="#333" stroke-width="1" fill="none"/>
+                            </svg>
+                        </div>
+                        <h3>Детские нарушения</h3>
+                    </div>
+                    <div class="problem-list">
+                        <div class="problem-item">
+                            <span class="problem-icon">🗣️</span>
+                            <span>ЗРР и речевые нарушения</span>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-icon">🎯</span>
+                            <span>СДВГ и аутизм</span>
+                        </div>
+                        <div class="problem-item">
+                            <span class="problem-icon">🏃</span>
+                            <span>Нарушения моторики</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                Как проходит <span class="gradient-text">лечение</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Научный подход и индивидуальные программы восстановления
+            </p>
+            
+            <div class="process-timeline">
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
+                    <div class="timeline-number">01</div>
+                    <div class="timeline-content">
+                        <div class="timeline-visual">
+                            <div class="process-illustration consultation">
+                                <div class="doctor-icon">👨‍⚕️</div>
+                                <div class="patient-icon">🧑‍🤝‍🧑</div>
+                                <div class="conversation-lines">
+                                    <div class="line"></div>
+                                    <div class="line"></div>
+                                    <div class="line"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-text">
+                            <h3>Первичная консультация</h3>
+                            <p>Подробный сбор анамнеза, выявление причин проблем</p>
+                            <span class="timeline-duration">30-45 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-left" data-aos-delay="300">
+                    <div class="timeline-number">02</div>
+                    <div class="timeline-content">
+                        <div class="timeline-visual">
+                            <div class="process-illustration diagnosis">
+                                <div class="scan-device">🔬</div>
+                                <div class="scan-waves">
+                                    <div class="wave"></div>
+                                    <div class="wave"></div>
+                                    <div class="wave"></div>
+                                </div>
+                                <div class="body-scan">👤</div>
+                            </div>
+                        </div>
+                        <div class="timeline-text">
+                            <h3>Диагностика DIERS 4D</h3>
+                            <p>Высокоточное 4D сканирование позвоночника и осанки</p>
+                            <span class="timeline-duration">15-20 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-right" data-aos-delay="400">
+                    <div class="timeline-number">03</div>
+                    <div class="timeline-content">
+                        <div class="timeline-visual">
+                            <div class="process-illustration planning">
+                                <div class="chart-icon">📊</div>
+                                <div class="plan-elements">
+                                    <div class="element"></div>
+                                    <div class="element"></div>
+                                    <div class="element"></div>
+                                    <div class="element"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-text">
+                            <h3>Индивидуальный план</h3>
+                            <p>Составление персональной программы лечения</p>
+                            <span class="timeline-duration">10-15 минут</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-left" data-aos-delay="500">
+                    <div class="timeline-number">04</div>
+                    <div class="timeline-content">
+                        <div class="timeline-visual">
+                            <div class="process-illustration treatment">
+                                <div class="hands-icon">🙌</div>
+                                <div class="healing-energy">
+                                    <div class="energy-particle"></div>
+                                    <div class="energy-particle"></div>
+                                    <div class="energy-particle"></div>
+                                </div>
+                                <div class="patient-body">🧘‍♀️</div>
+                            </div>
+                        </div>
+                        <div class="timeline-text">
+                            <h3>Остеопатическое лечение</h3>
+                            <p>Мягкие мануальные техники восстановления</p>
+                            <span class="timeline-duration">45-60 минут</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Packages -->
+    <section class="pricing-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                Пакеты лечения со <span class="gradient-text">скидкой</span>
+            </h2>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card starter" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-header">
+                        <h3>Пакет "Старт"</h3>
+                        <div class="discount-badge">-15%</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="price-section">
+                            <span class="old-price">450,000 сум</span>
+                            <span class="new-price">382,500 сум</span>
+                        </div>
+                        <div class="features-list">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Остеопатическая диагностика</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>3 сеанса ЛФК</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Консультация по домашним упражнениям</span>
+                            </div>
+                        </div>
+                        <button class="package-btn" onclick="openModal('Старт')">
+                            Выбрать пакет
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pricing-card premium" data-aos="fade-up" data-aos-delay="300">
+                    <div class="popular-badge">Популярный</div>
+                    <div class="card-header">
+                        <h3>Пакет "Комплекс"</h3>
+                        <div class="discount-badge">-20%</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="price-section">
+                            <span class="old-price">850,000 сум</span>
+                            <span class="new-price">680,000 сум</span>
+                        </div>
+                        <div class="features-list">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Диагностика DIERS 4D</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>5 сеансов остеопатии</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>3 сеанса массажа</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Индивидуальная программа ЛФК</span>
+                            </div>
+                        </div>
+                        <button class="package-btn" onclick="openModal('Комплекс')">
+                            Выбрать пакет
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pricing-card vip" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-header">
+                        <h3>Пакет "VIP"</h3>
+                        <div class="discount-badge">-25%</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="price-section">
+                            <span class="old-price">1,200,000 сум</span>
+                            <span class="new-price">900,000 сум</span>
+                        </div>
+                        <div class="features-list">
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Полная диагностика + DIERS 4D</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>8 сеансов остеопатии</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>5 сеансов массажа</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Персональный план реабилитации</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">✓</span>
+                                <span>Контрольная диагностика</span>
+                            </div>
+                        </div>
+                        <button class="package-btn" onclick="openModal('VIP')">
+                            Выбрать пакет
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                Отзывы наших <span class="gradient-text">пациентов</span>
+            </h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">"</div>
+                        <p>После 3 месяцев проблем со спиной, всего за 5 сеансов остеопатии боль полностью прошла. Диагностика DIERS показала точную картину проблемы.</p>
+                        <div class="rating">
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM0RkFDRkUiLz4KPGNpcmNsZSBjeD0iMjAiIGN5PSIxNSIgcj0iNiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTEwIDMwQzEwIDI1IDEzIDIyIDIwIDIyQzI3IDIyIDMwIDI1IDMwIDMwIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="Patient">
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Анна Петрова</div>
+                            <div class="author-problem">Боли в пояснице</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">"</div>
+                        <p>Моему сыну 6 лет, были проблемы с речью и моторикой. Остеопат помог значительно улучшить состояние уже за месяц занятий.</p>
+                        <div class="rating">
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNGQTcwOUEiLz4KPGNpcmNsZSBjeD0iMjAiIGN5PSIxNSIgcj0iNiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTEwIDMwQzEwIDI1IDEzIDIyIDIwIDIyQzI3IDIyIDMwIDI1IDMwIDMwIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="Patient">
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Мария Узбекова</div>
+                            <div class="author-problem">Детская неврология</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="testimonial-content">
+                        <div class="quote-icon">"</div>
+                        <p>Работаю в офисе, постоянно болела шея. Диагностика DIERS 4D выявила проблемы осанки. После курса остеопатии чувствую себя как новый человек!</p>
+                        <div class="rating">
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                            <span class="star">⭐</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM2NjdlZWEiLz4KPGNpcmNsZSBjeD0iMjAiIGN5PSIxNSIgcj0iNiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTEwIDMwQzEwIDI1IDEzIDIyIDIwIDIyQzI3IDIyIDMwIDI1IDMwIDMwIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="Patient">
+                        </div>
+                        <div class="author-info">
+                            <div class="author-name">Дмитрий Соколов</div>
+                            <div class="author-problem">Офисный синдром</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">
+                Наши <span class="gradient-text">специалисты</span>
+            </h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Команда сертифицированных остеопатов с международным опытом
+            </p>
+            
+            <div class="doctors-grid">
+                <div class="doctor-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="doctor-photo">
+                        <div class="photo-placeholder">
+                            <div class="doctor-icon">👨‍⚕️</div>
+                        </div>
+                        <div class="experience-badge">5+ лет</div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Доктор Иванов А.С.</h3>
+                        <p class="specialization">Остеопат, мануальный терапевт</p>
+                        <div class="credentials">
+                            <span class="credential">Сертификат РООИ</span>
+                            <span class="credential">Международная школа остеопатии</span>
+                        </div>
+                        <p class="doctor-description">
+                            Специализируется на лечении позвоночника и суставных патологий. 
+                            Прошел стажировку в Европейской школе остеопатии.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="doctor-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="doctor-photo">
+                        <div class="photo-placeholder">
+                            <div class="doctor-icon">👩‍⚕️</div>
+                        </div>
+                        <div class="experience-badge">7+ лет</div>
+                    </div>
+                    <div class="doctor-info">
+                        <h3>Доктор Петрова М.В.</h3>
+                        <p class="specialization">Детский остеопат, невролог</p>
+                        <div class="credentials">
+                            <span class="credential">Педиатрическая остеопатия</span>
+                            <span class="credential">Неврология детского возраста</span>
+                        </div>
+                        <p class="doctor-description">
+                            Эксперт по детской неврологии и остеопатии. Помогает детям с ЗРР, 
+                            СДВГ и нарушениями моторного развития.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="final-cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="fade-up">
+                <h2>Начните путь к здоровью уже сегодня</h2>
+                <p>Комплексная диагностика и индивидуальный план лечения</p>
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <span class="feature-icon">✅</span>
+                        <span>Бесплатная консультация</span>
+                    </div>
+                    <div class="cta-feature">
+                        <span class="feature-icon">✅</span>
+                        <span>Диагностика DIERS 4D</span>
+                    </div>
+                    <div class="cta-feature">
+                        <span class="feature-icon">✅</span>
+                        <span>Персональный план</span>
+                    </div>
+                </div>
+                <button class="final-cta-btn" onclick="openModal()">
+                    Записаться на бесплатную диагностику
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Biolife Clinic</h3>
+                    <p>Передовая остеопатия и диагностика в Ташкенте</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span>Ташкент, ул. Мустакиллик, 15</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <span>+998 90 123 45 67</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <span>info@biolife-clinic.uz</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-schedule">
+                    <h4>Режим работы</h4>
+                    <div class="schedule-item">
+                        <span>Пн-Пт:</span>
+                        <span>9:00 - 20:00</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Сб:</span>
+                        <span>9:00 - 18:00</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Вс:</span>
+                        <span>10:00 - 16:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Biolife Clinic. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA Bar -->
+    <div class="sticky-cta-bar">
+        <div class="sticky-content">
+            <div class="sticky-text">
+                <span class="cta-title">Остеопатическая диагностика за 1 визит</span>
+            </div>
+            <button class="sticky-btn" onclick="openModal()">
+                Записаться на диагностику
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="appointmentModal" class="modal">
+        <div class="modal-backdrop" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <h2>Записаться на диагностику</h2>
+                <p>Оставьте номер — запишемся за 5 минут</p>
+            </div>
+            <form class="appointment-form" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="+998 __ ___-__-__" required>
+                </div>
+                <div class="form-group">
+                    <select name="package" id="packageSelect">
+                        <option value="">Пакет лечения</option>
+                        <option value="Старт">Пакет "Старт" (-15%)</option>
+                        <option value="Комплекс">Пакет "Комплекс" (-20%)</option>
+                        <option value="VIP">Пакет "VIP" (-25%)</option>
+                        <option value="Консультация">Только консультация</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">
+                    Записаться
+                </button>
+                <p class="form-note">
+                    Мы перезвоним в течение 5 минут и подберем удобное время
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
